@@ -1,0 +1,13 @@
+body {
+    font-family: system-ui, sans-serif;
+}
+
+.btn {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.card {
+    padding: 16px;
+    border: 1px solid #ddd;
+}
