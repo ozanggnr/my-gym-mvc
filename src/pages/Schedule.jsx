@@ -1,7 +1,7 @@
 import { useProgramStore } from '../store/program.store';
 import DayCard from '../components/schedule/DayCard';
 import { useNavigate } from 'react-router-dom';
-import { exportAndDownloadSchedule, exportScheduleToExcel } from '../utils/csvExport';
+import { exportScheduleToExcel } from '../utils/csvExport';
 import './Schedule.css';
 
 export default function Schedule() {
@@ -16,11 +16,7 @@ export default function Schedule() {
         navigate(`/exercises?dayIndex=${dayIndex}`);
     };
 
-    const handleExportCSV = () => {
-        exportAndDownloadSchedule(weeklySchedule, programType || 'workout');
-    };
-
-    const handleExportExcel = () => {
+    const handleExport = () => {
         exportScheduleToExcel(weeklySchedule, programType || 'Workout');
     };
 
@@ -32,14 +28,9 @@ export default function Schedule() {
                         <h1>Weekly Schedule</h1>
                         <p className="schedule-subtitle">Your personalized workout plan</p>
                     </div>
-                    <div className="export-buttons">
-                        <button className="btn-export-csv" onClick={handleExportCSV}>
-                            📥 Export CSV
-                        </button>
-                        <button className="btn-export-excel" onClick={handleExportExcel}>
-                            📊 Export Excel
-                        </button>
-                    </div>
+                    <button className="btn-export" onClick={handleExport}>
+                        📊 Export Schedule
+                    </button>
                 </div>
             </div>
 
